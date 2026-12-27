@@ -69,7 +69,7 @@ static bool mpris_metadata_equals(const struct mpris_metadata *s, const struct m
 {
     const bool result = (
         (!_is_zero(s->title) && !_is_zero(p->title) && _eq(s->title, p->title)) &&
-        (!_is_zero(s->album) && !_is_zero(p->album) && _eq(s->album, p->album)) &&
+        ((_is_zero(s->album) && _is_zero(p->album)) || (!_is_zero(s->album) && !_is_zero(p->album) && _eq(s->album, p->album))) &&
         (!_is_zero(s->artist) && !_is_zero(p->artist) && _eq(s->artist, p->artist)) &&
         (s->length == p->length) &&
         (s->track_number == p->track_number) /*&&
