@@ -108,7 +108,6 @@ static bool audioscrobbler_now_playing_is_valid(const struct scrobble *m/*, cons
     const bool result = (
             strlen(m->title) > 0LU &&
             strlen(m->artist[0]) > 0LU &&
-            strlen(m->album) > 0LU &&
             // last_playing_time > 0LU &&
             // difftime(current_time, last_playing_time) >= LASTFM_NOW_PLAYING_DELAY &&
             m->length > 0.0L &&
@@ -137,8 +136,7 @@ static bool audioscrobbler_scrobble_is_valid(const struct scrobble *s)
         s->length >= (double)MIN_TRACK_LENGTH &&
         d >= scrobble_interval &&
         strlen(s->title) > 0 &&
-        strlen(s->artist[0]) > 0 &&
-        strlen(s->album) > 0
+        strlen(s->artist[0]) > 0
     );
     return result;
 }
